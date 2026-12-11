@@ -1,0 +1,88 @@
+:root {
+  /* Surfaces & Canvas */
+  --bg-canvas: #f5f6f8;
+  --bg-sidebar: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8f9fb;
+  --bg-hover: #f1f3f6;
+
+  /* Borders */
+  --border: #e4e7ec;
+  --border-strong: #d0d5dd;
+
+  /* Ink */
+  --ink: #181c24;
+  --ink-secondary: #475467;
+  --ink-muted: #667085;
+
+  /* Brand Accent (Slate Blue) */
+  --accent: #24559c;
+  --accent-hover: #1c4580;
+  --accent-soft: #edf3fb;
+  --accent-ring: rgba(36, 85, 156, 0.16);
+
+  /* Danger */
+  --danger: #b42318;
+  --danger-hover: #912018;
+  --danger-soft: #fef3f2;
+  --danger-border: #fecaca;
+
+  /* Semantic Tones (6 tiers: fg / bg / border) */
+  --tone-green-fg: #166534;
+  --tone-green-bg: #ecfdf3;
+  --tone-green-border: #bbf7d0;
+  --tone-green-bar: #16a34a;
+
+  --tone-blue-fg: #1d4f91;
+  --tone-blue-bg: #eff6ff;
+  --tone-blue-border: #bfdbfe;
+  --tone-blue-bar: #24559c;
+
+  --tone-amber-fg: #9a5b13;
+  --tone-amber-bg: #fffbeb;
+  --tone-amber-border: #fde68a;
+  --tone-amber-bar: #d97706;
+
+  --tone-purple-fg: #5b3a8c;
+  --tone-purple-bg: #f5f3ff;
+  --tone-purple-border: #ddd6fe;
+  --tone-purple-bar: #7c3aed;
+
+  --tone-red-fg: #b42318;
+  --tone-red-bg: #fef3f2;
+  --tone-red-border: #fecaca;
+  --tone-red-bar: #dc2626;
+
+  --tone-neutral-fg: #475467;
+  --tone-neutral-bg: #f2f4f7;
+  --tone-neutral-border: #e4e7ec;
+  --tone-neutral-bar: #98a2b3;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', 'Consolas', monospace;
+
+  /* Radius (strictly 3 tiers: 6 / 8 / 10px) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.03);
+  --shadow-md: 0 8px 24px -4px rgba(16, 24, 40, 0.1), 0 2px 6px -2px rgba(16, 24, 40, 0.04);
+  --shadow-lg: 0 16px 40px -8px rgba(16, 24, 40, 0.14), 0 4px 12px -4px rgba(16, 24, 40, 0.06);
+
+  /* Layout & Control Scale (4/8px grid) */
+  --sidebar-width: 220px;
+  --topbar-height: 52px;
+  --control-height: 34px;
+  --control-height-sm: 32px;
+  --control-height-lg: 38px;
+
+  /* Layering */
+  --z-topbar: 20;
+  --z-overlay: 40;
+  --z-sidebar: 50;
+  --z-popover: 100;
+}

@@ -65,6 +65,10 @@ export function hasPermission(client: Client, permission: string) {
   return session.value?.client === client && !!userAuth.value?.permissions.includes(permission)
 }
 
+export function hasAnyPermission(client: Client, permissions: readonly string[]) {
+  return session.value?.client === client && permissions.some((permission) => !!userAuth.value?.permissions.includes(permission))
+}
+
 export function canManageTenant(action: 'page' | 'create' | 'detail' | 'update' | 'status') {
   return hasPermission('platform', `platform:tenant:${action}`)
 }
@@ -74,7 +78,7 @@ export function canOpenPage(path: string) {
   const page = workspacePages.find((entry) => entry.path === normalized)
   if (!page) return true
   if (!userAuth.value) return session.value?.client === page.client
-  return hasPermission(page.client, page.permission)
+  return hasAnyPermission(page.client, page.permissions)
 }
 
 export function homeRoute() {

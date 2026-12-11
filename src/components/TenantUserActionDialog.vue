@@ -6,8 +6,9 @@ import ModalDialog from './ModalDialog.vue'
 
 const props = defineProps<{ user: TenantUser; action: 'status' | 'reset' }>()
 const emit = defineEmits<{ close: []; saved: [message: string]; reset: [username: string, password: string] }>()
-const nextStatus = computed(() => props.user.status === 1 ? 0 : 1)
-const title = computed(() => props.action === 'reset' ? '重置密码' : nextStatus.value === 1 ? '启用用户' : '停用用户')
+const nextStatus = computed(() => (props.user.status === 1 ? 0 : 1))
+const title = computed(() => (props.action === 'reset' ? '重置密码' : nextStatus.value === 1 ? '启用用户' : '停用用户'))
+const confirmLabel = computed(() => (props.action === 'reset' ? '确认重置' : nextStatus.value === 1 ? '确认启用' : '确认停用'))
 const pending = ref(false)
 const error = ref('')
 
@@ -35,14 +36,23 @@ async function confirm() {
 <template>
   <ModalDialog :title="title" :busy="pending" compact @close="emit('close')">
     <div class="modal-content">
-      <p class="confirmation-text">确认对账号「{{ user.username }}」执行{{ title }}？</p>
-      <p v-if="action === 'reset'" class="muted">该用户的当前会话将退出，新密码仅显示一次。</p>
-      <p v-else-if="nextStatus === 0" class="muted">该用户的当前会话将退出，重新启用后才能登录。</p>
-      <div v-if="error" class="alert alert-error" role="alert">{{ error }}</div>
+      <p v-if="action === 'reset'" class="confirmation-text">确认重置账号「{{ user.username }}」的登录密码？</p>
+      <p v-else class="confirmation-text">确认{{ nextStatus === 1 ? '启用' : '停用' }}账号「{{ user.username }}」？</p>
+      <div v-if="action === 'reset'" class="notice-bar notice-warning">重置后该用户将立即退出登录，新密码仅显示一次。</div>
+      <div v-else-if="nextStatus === 0" class="notice-bar notice-warning">停用后该用户将立即退出登录，重新启用后方可继续登录。</div>
+      <div v-if="error" class="notice-bar notice-error" role="alert">{{ error }}</div>
     </div>
     <div class="modal-footer">
       <button class="button button-secondary" type="button" :disabled="pending" @click="emit('close')">取消</button>
-      <button class="button" :class="action === 'status' && nextStatus === 1 ? 'button-primary' : 'button-danger'" type="button" :disabled="pending" @click="confirm">{{ pending ? '正在提交…' : `确认${title}` }}</button>
+      <button
+        class="button"
+        :class="action === 'status' && nextStatus === 1 ? 'button-primary' : 'button-danger'"
+        type="button"
+        :disabled="pending"
+        @click="confirm"
+      >
+        {{ pending ? '正在提交…' : confirmLabel }}
+      </button>
     </div>
   </ModalDialog>
 </template>

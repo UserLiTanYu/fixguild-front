@@ -56,18 +56,45 @@ async function submit() {
       <div class="modal-content">
         <fieldset class="form-section" :disabled="pending">
           <div class="form-grid">
-            <label class="field"><span>角色编码</span><input v-model="form.roleCode" maxlength="64" :readonly="!!role" required :placeholder="role ? undefined : '例如 repair_operator'" /><small v-if="!role">以字母开头，可包含数字和下划线</small></label>
-            <label class="field"><span>角色名称</span><input v-model="form.roleName" maxlength="64" required /></label>
-            <label class="field"><span>状态</span><select v-model="form.status"><option :value="1">启用</option><option :value="0">停用</option></select></label>
-            <div class="field"><span>数据范围</span><span class="field-static">本租户</span></div>
-            <label class="field form-span"><span>备注</span><textarea v-model="form.remark" rows="3" maxlength="500" /></label>
+            <label class="field">
+              <span>角色编码<span v-if="!role" class="required">*</span></span>
+              <input
+                v-model="form.roleCode"
+                maxlength="64"
+                :readonly="!!role"
+                required
+                :placeholder="role ? undefined : '例如 repair_operator'"
+              />
+              <small v-if="!role" class="field-hint">以字母开头，可包含字母、数字和下划线</small>
+            </label>
+            <label class="field">
+              <span>角色名称<span class="required">*</span></span>
+              <input v-model="form.roleName" maxlength="64" placeholder="请输入角色名称" required />
+            </label>
+            <label class="field">
+              <span>状态</span>
+              <select v-model="form.status">
+                <option :value="1">启用</option>
+                <option :value="0">停用</option>
+              </select>
+            </label>
+            <div class="field">
+              <span>数据范围</span>
+              <span class="field-static">本租户</span>
+            </div>
+            <label class="field field-span-2">
+              <span>备注</span>
+              <textarea v-model="form.remark" rows="3" maxlength="500" placeholder="填写角色说明" />
+            </label>
           </div>
         </fieldset>
-        <div v-if="error" class="alert alert-error" role="alert">{{ error }}</div>
+        <div v-if="error" class="notice-bar notice-error" role="alert">{{ error }}</div>
       </div>
       <div class="modal-footer">
         <button class="button button-secondary" type="button" :disabled="pending" @click="emit('close')">取消</button>
-        <button class="button button-primary" type="submit" :disabled="pending">{{ pending ? '正在保存…' : role ? '保存修改' : '创建角色' }}</button>
+        <button class="button button-primary" type="submit" :disabled="pending">
+          {{ pending ? '正在保存…' : role ? '保存修改' : '创建角色' }}
+        </button>
       </div>
     </form>
   </ModalDialog>

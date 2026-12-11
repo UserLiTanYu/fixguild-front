@@ -37,13 +37,24 @@ async function submit() {
 </script>
 
 <template>
-  <ModalDialog title="修改密码" subtitle="保存后，当前会话将退出。" compact :busy="pending" @close="emit('close')">
+  <ModalDialog title="修改密码" subtitle="修改成功后需使用新密码重新登录。" compact :busy="pending" @close="emit('close')">
     <form @submit.prevent="submit">
       <div class="modal-content">
-        <label class="field"><span>旧密码</span><input v-model="oldPassword" type="password" maxlength="64" autocomplete="current-password" required :disabled="pending" /></label>
-        <label class="field"><span>新密码</span><input v-model="newPassword" type="password" minlength="8" maxlength="64" autocomplete="new-password" placeholder="8 至 64 个字符" required :disabled="pending" /></label>
-        <label class="field"><span>确认新密码</span><input v-model="confirmation" type="password" maxlength="64" autocomplete="new-password" required :disabled="pending" /></label>
-        <div v-if="error" class="alert alert-error" role="alert">{{ error }}</div>
+        <fieldset class="form-section" :disabled="pending">
+          <label class="field">
+            <span>旧密码<span class="required">*</span></span>
+            <input v-model="oldPassword" type="password" maxlength="64" autocomplete="current-password" placeholder="请输入当前密码" required />
+          </label>
+          <label class="field">
+            <span>新密码<span class="required">*</span></span>
+            <input v-model="newPassword" type="password" minlength="8" maxlength="64" autocomplete="new-password" placeholder="8 至 64 个字符" required />
+          </label>
+          <label class="field">
+            <span>确认新密码<span class="required">*</span></span>
+            <input v-model="confirmation" type="password" maxlength="64" autocomplete="new-password" placeholder="请再次输入新密码" required />
+          </label>
+        </fieldset>
+        <div v-if="error" class="notice-bar notice-error" role="alert">{{ error }}</div>
       </div>
       <div class="modal-footer">
         <button class="button button-secondary" type="button" :disabled="pending" @click="emit('close')">取消</button>

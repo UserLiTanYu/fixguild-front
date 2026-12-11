@@ -6,7 +6,7 @@ import ModalDialog from './ModalDialog.vue'
 
 const props = defineProps<{ kind: 'user' | 'role'; uid: string; name: string }>()
 const emit = defineEmits<{ close: []; deleted: [] }>()
-const label = computed(() => props.kind === 'user' ? '用户' : '角色')
+const label = computed(() => (props.kind === 'user' ? '用户' : '角色'))
 const pending = ref(false)
 const error = ref('')
 
@@ -31,13 +31,15 @@ async function confirm() {
   <ModalDialog :title="`删除${label}`" :busy="pending" compact @close="emit('close')">
     <div class="modal-content">
       <p class="confirmation-text">确认删除{{ label }}「{{ name }}」？</p>
-      <p v-if="kind === 'user'" class="muted">删除会解除该用户的角色绑定，并使其登录会话失效。</p>
-      <p v-else class="muted">删除会移除该角色的菜单授权。已分配给用户的角色须先解除绑定。</p>
-      <div v-if="error" class="alert alert-error" role="alert">{{ error }}</div>
+      <div v-if="kind === 'user'" class="notice-bar notice-warning">删除后将解除该用户的角色绑定，并使其当前登录失效。</div>
+      <div v-else class="notice-bar notice-warning">删除后将移除该角色的菜单权限；已分配给用户的角色需先解除绑定。</div>
+      <div v-if="error" class="notice-bar notice-error" role="alert">{{ error }}</div>
     </div>
     <div class="modal-footer">
       <button class="button button-secondary" type="button" :disabled="pending" @click="emit('close')">取消</button>
-      <button class="button button-danger" type="button" :disabled="pending" @click="confirm">{{ pending ? '正在删除…' : '确认删除' }}</button>
+      <button class="button button-danger" type="button" :disabled="pending" @click="confirm">
+        {{ pending ? '正在删除…' : '确认删除' }}
+      </button>
     </div>
   </ModalDialog>
 </template>

@@ -17,6 +17,8 @@ export interface UserInfo {
   clientCode: Client
   email: string | null
   avatar: string | null
+  dataScope: number | null
+  technicianUid: string | null
 }
 
 export interface MenuNode {
@@ -151,6 +153,293 @@ export interface UserCredentials {
   initialPassword: string
 }
 
+export type EquipmentStatusCode = 1 | 2 | 3
+export type TechnicianStatusCode = 1 | 2 | 3 | 4
+export type WorkOrderStatusCode = 'PENDING' | 'ASSIGNED' | 'ACCEPTED' | 'IN_PROGRESS' | 'COMPLETED' | 'CONFIRMED' | 'CANCELED'
+export type WorkOrderPriorityCode = 1 | 2 | 3 | 4
+export type WorkOrderAttachmentTypeCode = 1 | 2 | 3 | 9
+
+export interface Customer {
+  uid: string
+  customerCode: string
+  name: string
+  contactName: string | null
+  address: string | null
+  longitude: number | null
+  latitude: number | null
+  customerLevel: number | null
+  status: TenantStatus
+  remark: string | null
+  createTime: string | null
+  updateTime: string | null
+}
+
+export interface CustomerFilters {
+  keyword?: string
+  customerLevel?: number
+  status?: TenantStatus
+}
+
+export interface CustomerFields {
+  name?: string
+  contactName?: string
+  address?: string
+  longitude?: number
+  latitude?: number
+  customerLevel?: number
+  status?: TenantStatus
+  remark?: string
+}
+
+export interface Equipment {
+  uid: string
+  customerUid: string | null
+  customerName: string | null
+  equipmentCode: string
+  equipmentName: string
+  model: string | null
+  brand: string | null
+  installDate: string | null
+  warrantyEndDate: string | null
+  location: string | null
+  status: EquipmentStatusCode
+  remark: string | null
+  createTime: string | null
+  updateTime: string | null
+}
+
+export interface EquipmentFilters {
+  customerUid?: string
+  keyword?: string
+  status?: EquipmentStatusCode
+}
+
+export interface EquipmentFields {
+  customerUid?: string
+  equipmentName?: string
+  model?: string
+  brand?: string
+  installDate?: string
+  warrantyEndDate?: string
+  location?: string
+  status?: EquipmentStatusCode
+  remark?: string
+}
+
+export interface Technician {
+  uid: string
+  technicianCode: string
+  name: string
+  userUid: string | null
+  username: string | null
+  skillTags: string | null
+  level: number | null
+  status: TechnicianStatusCode
+  currentOrderCount: number | null
+  maxOrderCount: number | null
+  rating: number | null
+  entryTime: string | null
+  remark: string | null
+  createTime: string | null
+  updateTime: string | null
+}
+
+export interface TechnicianFilters {
+  keyword?: string
+  status?: TechnicianStatusCode
+  level?: number
+}
+
+export interface TechnicianCreateFields {
+  technicianCode: string
+  name: string
+  userUid?: string
+  skillTags?: string
+  level?: number
+  status?: TechnicianStatusCode
+  maxOrderCount?: number
+  entryTime?: string
+  remark?: string
+}
+
+export interface TechnicianUpdateFields {
+  uid: string
+  name?: string
+  userUid?: string
+  unbindUser?: boolean
+  skillTags?: string
+  level?: number
+  maxOrderCount?: number
+  entryTime?: string
+  remark?: string
+}
+
+export interface TechnicianWorkloadFilters {
+  keyword?: string
+  status?: TechnicianStatusCode
+}
+
+export interface TechnicianWorkload {
+  uid: string
+  technicianCode: string
+  name: string
+  status: TechnicianStatusCode
+  currentOrderCount: number
+  maxOrderCount: number
+  availableSlots: number
+  assignedCount: number
+  acceptedCount: number
+  inProgressCount: number
+}
+
+export interface WorkOrderAttachmentInput {
+  fileName: string
+  fileKey: string
+  fileType?: WorkOrderAttachmentTypeCode
+  fileSize?: number
+}
+
+export interface WorkOrderAttachment {
+  uid: string
+  fileName: string
+  fileKey: string
+  fileType: number | null
+  fileSize: number | null
+  uploaderType: number | null
+  createTime: string | null
+}
+
+export interface WorkOrderLog {
+  action: string
+  fromStatus: string | null
+  toStatus: string | null
+  operatorName: string | null
+  operatorType: number | null
+  remark: string | null
+  traceId: string | null
+  createTime: string | null
+}
+
+export interface WorkOrderDispatch {
+  uid: string
+  technicianUid: string | null
+  technicianName: string | null
+  dispatchType: number | null
+  status: number | null
+  assignTime: string | null
+  acceptTime: string | null
+  rejectReason: string | null
+  remark: string | null
+}
+
+export interface WorkOrder {
+  orderUid: string
+  orderNo: string
+  customerUid: string | null
+  customerName: string | null
+  equipmentUid: string | null
+  equipmentName: string | null
+  technicianUid: string | null
+  technicianName: string | null
+  title: string
+  description: string | null
+  priority: WorkOrderPriorityCode
+  source: number | null
+  status: WorkOrderStatusCode
+  expectTime: string | null
+  assignTime: string | null
+  acceptTime: string | null
+  startTime: string | null
+  finishTime: string | null
+  confirmTime: string | null
+  cancelTime: string | null
+  cancelReason: string | null
+  finishRemark: string | null
+  timeoutFlag: 0 | 1 | null
+  evaluationScore: number | null
+  version: number | null
+  remark: string | null
+  createTime: string | null
+  updateTime: string | null
+}
+
+export interface WorkOrderDetail extends WorkOrder {
+  customer: Customer | null
+  equipment: Equipment | null
+  technician: Technician | null
+  logs: WorkOrderLog[]
+  attachments: WorkOrderAttachment[]
+  dispatches: WorkOrderDispatch[]
+}
+
+export interface WorkOrderFilters {
+  status?: WorkOrderStatusCode
+  priority?: WorkOrderPriorityCode
+  technicianUid?: string
+  customerUid?: string
+  keyword?: string
+  createTimeStart?: string
+  createTimeEnd?: string
+}
+
+export interface WorkOrderCreateFields {
+  customerUid: string
+  equipmentUid?: string
+  title: string
+  description?: string
+  priority?: WorkOrderPriorityCode
+  expectTime?: string
+  attachments?: WorkOrderAttachmentInput[]
+  remark?: string
+}
+
+export interface WorkOrderUpdateFields {
+  orderUid: string
+  title?: string
+  description?: string
+  priority?: WorkOrderPriorityCode
+  expectTime?: string
+  remark?: string
+}
+
+export interface WorkOrderCreateResult {
+  orderUid: string
+  orderNo: string
+}
+
+export interface TechnicianToday {
+  pendingAcceptCount: number
+  acceptedCount: number
+  inProgressCount: number
+  todayCompletedCount: number
+  activeOrders: WorkOrder[]
+}
+
+export interface TechnicianWorkOrderFilters {
+  status?: WorkOrderStatusCode
+  priority?: WorkOrderPriorityCode
+  keyword?: string
+  createTimeStart?: string
+  createTimeEnd?: string
+}
+
+export interface PlatformWorkOrder extends WorkOrder {
+  tenantId: string
+}
+
+export interface PlatformWorkOrderDetail extends WorkOrderDetail {
+  tenantId: string
+}
+
+export interface PlatformWorkOrderFilters {
+  tenantCode?: string
+  status?: WorkOrderStatusCode
+  priority?: WorkOrderPriorityCode
+  keyword?: string
+  createTimeStart?: string
+  createTimeEnd?: string
+}
+
 export class ApiError extends Error {
   constructor(message: string, readonly code: number, readonly traceId?: string) {
     super(message)
@@ -169,12 +458,15 @@ export function setSessionExpiredHandler(handler: typeof onSessionExpired) {
   onSessionExpired = handler
 }
 
-async function request<T>(path: string, body?: object | null, session?: Session): Promise<T> {
+async function request<T>(path: string, body?: object | null, session?: Session, extraHeaders?: Record<string, string>): Promise<T> {
   const headers = new Headers({ Accept: 'application/json' })
   if (body) headers.set('Content-Type', 'application/json')
   if (session) {
     headers.set(session.tokenName, session.tokenValue)
     headers.set('client-code', session.client)
+  }
+  if (extraHeaders) {
+    for (const [key, value] of Object.entries(extraHeaders)) headers.set(key, value)
   }
 
   let response: Response
@@ -203,8 +495,10 @@ async function request<T>(path: string, body?: object | null, session?: Session)
   return result.data
 }
 
-const tenantEndpoint = '/platform/api/tenant'
+const platformAdmin = '/platform/api'
+const tenantEndpoint = `${platformAdmin}/tenant`
 const tenantAdmin = '/tenant/api'
+const technicianApi = '/technician/api'
 
 export const api = {
   health: () => request<string>('/api/health'),
@@ -244,4 +538,67 @@ export const api = {
     request<void>(`${tenantAdmin}/user/status`, { uid, status }, session),
   deleteUser: (session: Session, uid: string) =>
     request<void>(`${tenantAdmin}/user/delete`, { uid }, session),
+  customers: (session: Session, query: PageQuery & CustomerFilters) =>
+    request<PageResult<Customer>>(`${tenantAdmin}/customer/page`, query, session),
+  customerDetail: (session: Session, uid: string) =>
+    request<Customer>(`${tenantAdmin}/customer/detail`, { uid }, session),
+  createCustomer: (session: Session, body: CustomerFields & { customerCode: string; name: string }) =>
+    request<string>(`${tenantAdmin}/customer/create`, body, session),
+  updateCustomer: (session: Session, body: CustomerFields & { uid: string }) =>
+    request<void>(`${tenantAdmin}/customer/update`, body, session),
+  equipments: (session: Session, query: PageQuery & EquipmentFilters) =>
+    request<PageResult<Equipment>>(`${tenantAdmin}/equipment/page`, query, session),
+  equipmentDetail: (session: Session, uid: string) =>
+    request<Equipment>(`${tenantAdmin}/equipment/detail`, { uid }, session),
+  createEquipment: (session: Session, body: EquipmentFields & { customerUid: string; equipmentCode: string; equipmentName: string }) =>
+    request<string>(`${tenantAdmin}/equipment/create`, body, session),
+  updateEquipment: (session: Session, body: EquipmentFields & { uid: string }) =>
+    request<void>(`${tenantAdmin}/equipment/update`, body, session),
+  technicians: (session: Session, query: PageQuery & TechnicianFilters) =>
+    request<PageResult<Technician>>(`${tenantAdmin}/technician/page`, query, session),
+  createTechnician: (session: Session, body: TechnicianCreateFields) =>
+    request<string>(`${tenantAdmin}/technician/create`, body, session),
+  updateTechnician: (session: Session, body: TechnicianUpdateFields) =>
+    request<void>(`${tenantAdmin}/technician/update`, body, session),
+  setTechnicianStatus: (session: Session, uid: string, status: TechnicianStatusCode) =>
+    request<void>(`${tenantAdmin}/technician/status`, { uid, status }, session),
+  technicianWorkload: (session: Session, query: TechnicianWorkloadFilters = {}) =>
+    request<TechnicianWorkload[]>(`${tenantAdmin}/technician/workload`, query, session),
+  workOrders: (session: Session, query: PageQuery & WorkOrderFilters) =>
+    request<PageResult<WorkOrder>>(`${tenantAdmin}/work-order/page`, query, session),
+  workOrderDetail: (session: Session, orderUid: string) =>
+    request<WorkOrderDetail>(`${tenantAdmin}/work-order/detail`, { orderUid }, session),
+  createWorkOrder: (session: Session, body: WorkOrderCreateFields, requestId: string) =>
+    request<WorkOrderCreateResult>(`${tenantAdmin}/work-order/create`, body, session, { 'X-Request-Id': requestId }),
+  updateWorkOrder: (session: Session, body: WorkOrderUpdateFields) =>
+    request<void>(`${tenantAdmin}/work-order/update`, body, session),
+  assignWorkOrder: (session: Session, body: { orderUid: string; technicianUid: string; remark?: string }, requestId: string) =>
+    request<void>(`${tenantAdmin}/work-order/assign`, body, session, { 'X-Request-Id': requestId }),
+  cancelWorkOrder: (session: Session, body: { orderUid: string; cancelReason: string }, requestId: string) =>
+    request<void>(`${tenantAdmin}/work-order/cancel`, body, session, { 'X-Request-Id': requestId }),
+  confirmWorkOrder: (session: Session, body: { orderUid: string; remark?: string }, requestId: string) =>
+    request<void>(`${tenantAdmin}/work-order/confirm`, body, session, { 'X-Request-Id': requestId }),
+  reopenWorkOrder: (session: Session, body: { orderUid: string; reason: string }, requestId: string) =>
+    request<void>(`${tenantAdmin}/work-order/reopen`, body, session, { 'X-Request-Id': requestId }),
+  technicianWorkOrders: (session: Session, query: PageQuery & TechnicianWorkOrderFilters) =>
+    request<PageResult<WorkOrder>>(`${technicianApi}/work-order/page`, query, session),
+  technicianWorkOrderDetail: (session: Session, orderUid: string) =>
+    request<WorkOrderDetail>(`${technicianApi}/work-order/detail`, { orderUid }, session),
+  technicianToday: (session: Session) =>
+    request<TechnicianToday>(`${technicianApi}/work-order/today`, null, session),
+  acceptWorkOrder: (session: Session, body: { orderUid: string; remark?: string }, requestId: string) =>
+    request<void>(`${technicianApi}/work-order/accept`, body, session, { 'X-Request-Id': requestId }),
+  rejectWorkOrder: (session: Session, body: { orderUid: string; reason: string }, requestId: string) =>
+    request<void>(`${technicianApi}/work-order/reject`, body, session, { 'X-Request-Id': requestId }),
+  startWorkOrder: (session: Session, body: { orderUid: string; remark?: string }, requestId: string) =>
+    request<void>(`${technicianApi}/work-order/start`, body, session, { 'X-Request-Id': requestId }),
+  completeWorkOrder: (
+    session: Session,
+    body: { orderUid: string; finishRemark: string; attachments: WorkOrderAttachmentInput[] },
+    requestId: string,
+  ) => request<void>(`${technicianApi}/work-order/complete`, body, session, { 'X-Request-Id': requestId }),
+  platformWorkOrders: (session: Session, query: PageQuery & PlatformWorkOrderFilters) =>
+    request<PageResult<PlatformWorkOrder>>(`${platformAdmin}/work-order/page`, query, session),
+  platformWorkOrderDetail: (session: Session, orderUid: string) =>
+    request<PlatformWorkOrderDetail>(`${platformAdmin}/work-order/detail`, { orderUid }, session),
 }

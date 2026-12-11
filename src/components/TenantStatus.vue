@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { TenantStatus } from '../api'
+import StatusBadge from './StatusBadge.vue'
 
 defineProps<{ status: TenantStatus }>()
 </script>
 
 <template>
-  <span class="tenant-status" :class="status === 1 ? 'tenant-enabled' : 'tenant-disabled'"><span class="status-dot"></span>{{ status === 1 ? '启用' : '停用' }}</span>
+  <StatusBadge :label="status === 1 ? '启用' : '停用'" :tone="status === 1 ? 'green' : 'neutral'" dot />
 </template>
