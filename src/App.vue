@@ -97,14 +97,14 @@ watch(
             <p class="sidebar-label">{{ group.label }}</p>
             <nav :aria-label="group.label">
               <RouterLink v-for="page in group.pages" :key="page.path" :to="page.path" class="nav-link">
-                <component :is="page.icon" :size="16" />{{ page.title }}
+                <component :is="page.icon" :size="18" />{{ page.title }}
               </RouterLink>
             </nav>
           </div>
           <div class="sidebar-section">
             <p class="sidebar-label">个人中心</p>
             <nav aria-label="个人中心">
-              <RouterLink to="/account" class="nav-link"><UserRound :size="16" />我的账号</RouterLink>
+              <RouterLink to="/account" class="nav-link"><UserRound :size="18" />我的账号</RouterLink>
             </nav>
           </div>
         </template>
@@ -112,20 +112,20 @@ watch(
           <p class="sidebar-label">{{ clientLabel }}</p>
           <nav aria-label="主导航">
             <RouterLink v-for="page in visiblePages" :key="page.path" :to="page.path" class="nav-link">
-              <component :is="page.icon" :size="16" />{{ page.title }}
+              <component :is="page.icon" :size="18" />{{ page.title }}
             </RouterLink>
-            <RouterLink to="/account" class="nav-link"><UserRound :size="16" />我的账号</RouterLink>
+            <RouterLink to="/account" class="nav-link"><UserRound :size="18" />我的账号</RouterLink>
           </nav>
         </div>
       </div>
       <div class="sidebar-footer">
         <a v-if="session.client === 'platform'" class="sidebar-doc" href="/doc.html" target="_blank" rel="noopener">
           <span>接口文档</span>
-          <ExternalLink :size="14" />
+          <ExternalLink :size="15" />
         </a>
         <button class="sidebar-doc" type="button" :disabled="signingOut" @click="logout">
           <span>{{ signingOut ? '正在退出…' : '退出登录' }}</span>
-          <LogOut :size="15" />
+          <LogOut :size="16" />
         </button>
       </div>
     </aside>
